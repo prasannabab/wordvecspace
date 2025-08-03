@@ -174,8 +174,8 @@ class GW2VectoWordVecSpaceFile(object):
         m_file = self.J(fpath, "manifest.json")
         c = {}
         if os.path.isfile(m_file):
-            fp = open(m_file, "r")
-            c = json.loads(fp.read())
+            with open(m_file, "r") as fp:
+                c = json.loads(fp.read())
         return c
 
     def start(self):
