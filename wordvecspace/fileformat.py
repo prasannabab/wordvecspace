@@ -87,6 +87,8 @@ class WordVecSpaceFile(object):
             v_array = DiskArray(
                 v_path, dtype="float32", mode=mode, growby=self._growby, log=self.log
             )
+            if dim is None or dim == 0:
+                raise ValueError("Dimension cannot be None or zero when reading vector data")
             vec_l = int(len(v_array) / dim)
             v_array = v_array[:].reshape(vec_l, dim)
             m_array = m_array[:]

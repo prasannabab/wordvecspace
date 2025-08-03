@@ -75,8 +75,8 @@ class WordVecSpace(WordVecSpaceBase):
             return self.get_vector(v, normalized=normalized)
 
     def get_manifest(self) -> dict:
-        manifest_info = open(os.path.join(self.input_dir, "manifest.json"), "r")
-        manifest_info = json.loads(manifest_info.read())
+        with open(os.path.join(self.input_dir, "manifest.json"), "r") as f:
+            manifest_info = json.loads(f.read())
 
         return manifest_info
 

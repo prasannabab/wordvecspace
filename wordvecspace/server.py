@@ -86,7 +86,7 @@ class APIFunctions(object):
         get_magnitude("hi") => 1.0
         """
 
-        return self.wv.get_magnitude(self, word_or_index)
+        return self.wv.get_magnitude(word_or_index)
 
     def get_magnitudes(self, words_or_indices: Union[list, tuple]) -> list:
         """
